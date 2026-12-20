@@ -46,17 +46,6 @@ def render(release, tracker):
                   'data-domains="rdisk.xmmdev.app"></script>')
         html = html.replace("<!-- analytics -->", script).replace(
             "<!-- privacy -->", "Umami Cloud учитывает просмотры страницы и нажатия «Скачать». ")
-    shots = ["files.png", "folders.png", "finder.png"]
-    if all((ROOT / "assets" / file).is_file() for file in shots):
-        html = html.replace('src="assets/folder.svg" width="600" height="500" alt=""',
-                            'src="assets/files.png" alt="Файлы на Диске в RDisk"')
-        html = html.replace("<!-- screenshots -->", """
-      <div class="shots">
-        <figure><img src="assets/folders.png" loading="lazy" alt="Настройки синхронизации">
-          <figcaption>Выбор папок и режима в RDisk</figcaption></figure>
-        <figure><img src="assets/finder.png" loading="lazy" alt="Выбранные папки в Finder">
-          <figcaption>Доступ к Диску через Finder</figcaption></figure>
-      </div>""")
     if release is None:
         return html
     if release["tag_name"] != TAG or release["draft"] or release["prerelease"]:

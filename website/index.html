@@ -26,9 +26,9 @@
         <h1 id="title">Яндекс Диск<br>в вашем <em>Finder</em></h1>
         <p class="lead">RDisk — независимый клиент Яндекс Диска для macOS. Просматривайте файлы, выбирайте папки для синхронизации и открывайте их в Finder.</p>
       </div>
-      <picture class="visual">
-        <img src="assets/folder.svg" width="600" height="500" alt="">
-      </picture>
+      <a class="visual" href="assets/files.png" aria-label="Увеличить снимок главного окна RDisk">
+        <img src="assets/files.png" width="1650" height="1108" alt="Папки и файлы Яндекс Диска в RDisk">
+      </a>
       <div class="action">
         <p class="warning"><strong>macOS заблокирует первый запуск.</strong> У сборки нет подписи Developer ID и нотариального заверения Apple. Проверки ограничены одним Mac. Нужен аккаунт Яндекс Диска. <a href="#install">Как открыть RDisk</a></p>
         <div class="buttons">
@@ -59,7 +59,20 @@
           <p>Просматривайте архив в Finder. Содержимое загружается при обращении. Чтобы освободить место, выберите Remove Download.</p>
         </article>
       </div>
-      <!-- screenshots -->
+      <div class="shots">
+        <figure>
+          <a href="assets/folders.png" aria-label="Увеличить снимок настроек синхронизации">
+            <img src="assets/folders.png" width="1160" height="1008" loading="lazy" alt="Для каждой папки выбран режим «Офлайн» или «По запросу»">
+          </a>
+          <figcaption>Выбор папок и режима в RDisk</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/finder.png" aria-label="Увеличить снимок Finder">
+            <img src="assets/finder.png" width="1338" height="504" loading="lazy" alt="RDisk в разделе Locations боковой панели Finder и пять подключённых папок">
+          </a>
+          <figcaption>RDisk в разделе Locations в Finder</figcaption>
+        </figure>
+      </div>
       <p class="note"><strong>Удаления тоже синхронизируются.</strong> Если удалить файл в выбранной папке, он попадёт в Корзину на Диске. RDisk ещё в разработке. Храните резервные копии важных файлов отдельно.</p>
     </section>
     <section class="wrap section install" id="install">

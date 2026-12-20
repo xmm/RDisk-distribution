@@ -30,10 +30,10 @@ strong { color: var(--ink) }
 .platform { color: var(--blue); font-weight: 650; letter-spacing: .015em }
 .platform span { margin-inline: 5px }
 .lead { font-size: 1.18rem; line-height: 1.48; max-width: 48ch }
-.visual { grid-area: 1 / 2 / 3; min-width: 0 }
+.visual { grid-area: 1 / 2 / 3; min-width: 0; padding-left: 24px }
 .visual img, figure img { width: 100%; height: auto; display: block }
-.visual:has(img[src="assets/files.png"]) { padding-left: 24px }
-.visual:has(img[src="assets/files.png"]) img, figure img { border-radius: 14px; box-shadow: 0 24px 55px #17437c22 }
+.visual, figure a { display: block; cursor: zoom-in }
+.visual img, figure img { border-radius: 14px; box-shadow: 0 24px 55px #17437c22 }
 .warning { margin: 25px 0; padding: 0 0 0 15px; border-left: 3px solid #e89130; font-size: .92rem; max-width: 530px }
 .buttons { gap: 22px; font-size: .96rem; flex-wrap: wrap }
 .primary { display: inline-flex; align-items: center; justify-content: center; gap: 12px; color: white; font-size: 1rem; padding: 15px 23px; border-radius: 14px; background: var(--blue); box-shadow: 0 7px 17px #066aca25 }
@@ -44,7 +44,7 @@ strong { color: var(--ink) }
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; margin-top: 44px }
 .features svg { width: 42px; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 14px }
 .note { margin-top: 40px; background: #f0f7ff; padding: 22px 26px; border-radius: 18px }
-.shots { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; margin-block: 48px }
+.shots { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 32px; margin-block: 48px }
 figure { margin: 0 }
 figcaption { margin-top: 18px; text-align: center; color: var(--muted) }
 .install { display: grid; grid-template-columns: 1fr 1.65fr; gap: 7% }
@@ -78,8 +78,7 @@ footer p + p { margin-top: 16px }
   .hero { padding: 22px 0 40px; gap: 0 }
   h1 { font-size: clamp(2.42rem, 10.1vw, 3.6rem); margin: 12px 0 16px }
   .lead { font-size: 1.09rem }
-  .visual { width: min(76%, 310px); align-self: center }
-  .visual:has(img[src="assets/files.png"]) { width: 100%; padding: 24px 0 }
+  .visual { width: 100%; padding: 24px 0 }
   .warning { margin: 8px 0 22px }
   .buttons { flex-direction: column; gap: 16px }
   .primary { width: 100% }
