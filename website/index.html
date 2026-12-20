@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RDisk — клиент Яндекс Диска для macOS</title>
+  <meta name="description" content="Выбирайте папки Яндекс Диска для синхронизации, храните локальные копии и открывайте файлы в Finder. Для Mac с Apple Silicon и macOS 14 или новее.">
+  <link rel="canonical" href="https://rdisk.xmmdev.app/">
+  <link rel="icon" href="assets/rdisk.png">
+  <link rel="stylesheet" href="style.css">
+  <!-- analytics -->
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="assets/rdisk.png" width="46" height="46" alt="">RDisk</a>
+    <nav aria-label="Разделы сайта">
+      <a href="#features">Возможности</a>
+      <a href="#install">Установка</a>
+      <a href="licenses/RDisk-0.9.0.txt">Условия</a>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="platform">Apple Silicon <span>·</span> macOS 14+</p>
+        <h1 id="title">Яндекс Диск<br>в вашем <em>Finder</em></h1>
+        <p class="lead">RDisk — независимый клиент Яндекс Диска для macOS. Просматривайте файлы, выбирайте папки для синхронизации и открывайте их в Finder.</p>
+      </div>
+      <picture class="visual">
+        <img src="assets/folder.svg" width="600" height="500" alt="">
+      </picture>
+      <div class="action">
+        <p class="warning"><strong>macOS заблокирует первый запуск.</strong> У сборки нет подписи Developer ID и нотариального заверения Apple. Проверки ограничены одним Mac. Нужен аккаунт Яндекс Диска. <a href="#install">Как открыть RDisk</a></p>
+        <div class="buttons">
+          <!-- download -->
+          <a class="primary" href="#install">Как установить 0.9.0 <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/xmm/RDisk-distribution/blob/main/CHANGELOG.md">Что в версии 0.9.0 ↗</a>
+          <!-- /download -->
+        </div>
+        <!-- status --><p class="status">Готовим выпуск 0.9.0. Скачивание откроется после проверки установки.</p><!-- /status -->
+      </div>
+    </section>
+    <section class="wrap section" id="features">
+      <h2>Что хранить на Mac, решаете вы</h2>
+      <div class="features">
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9a3 3 0 0 1 3-3h7l3 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3ZM4 13h24"/></svg>
+          <h3>Выбор папок</h3>
+          <p>Откройте настройки RDisk и отметьте нужные папки на вкладке «Папки». Можно выбрать даже одну вложенную папку.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 20 4-12q.5-2 3-2h12q2.5 0 3 2l4 12M6 17h20a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3ZM23 21.5h1"/></svg>
+          <h3>Офлайн</h3>
+          <p>Держите под рукой рабочие документы. Дождитесь сообщения «Офлайн-копии проверены», прежде чем отключаться от сети.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 23a6 6 0 0 1-1-12 8.5 8.5 0 0 1 16 1 5.6 5.6 0 0 1-1 11M16 15v13m-5-5 5 5 5-5"/></svg>
+          <h3>По запросу</h3>
+          <p>Просматривайте архив в Finder. Содержимое загружается при обращении. Чтобы освободить место, выберите Remove Download.</p>
+        </article>
+      </div>
+      <!-- screenshots -->
+      <p class="note"><strong>Удаления тоже синхронизируются.</strong> Если удалить файл в выбранной папке, он попадёт в Корзину на Диске. RDisk ещё в разработке. Храните резервные копии важных файлов отдельно.</p>
+    </section>
+    <section class="wrap section install" id="install">
+      <div>
+        <h2>Первый запуск</h2>
+        <p>Открывайте приложение, только если доверяете источнику и сверили контрольную сумму.</p>
+        <a href="https://support.apple.com/ru-ru/102445">Рекомендации Apple ↗</a>
+      </div>
+      <ol>
+        <li><h3>Установите RDisk</h3><p>Откройте DMG, перетащите RDisk в «Программы» (Applications) и запустите оттуда. Закройте предупреждение Gatekeeper.</p></li>
+        <li><h3>Разрешите запуск</h3><p>В System Settings → Privacy &amp; Security найдите сообщение о RDisk. Нажмите Open Anyway («Открыть всё равно»), затем Open. Если macOS сообщает о вредоносном ПО или повреждении файла, остановитесь.</p></li>
+        <li><h3>Подключите Диск и Finder</h3><p>В настройках RDisk на вкладке «Аккаунт» отметьте «Использовать File Provider в Finder» до входа. Войдите через браузер. Если macOS запросит разрешение, включите RDisk в System Settings → General → Login Items &amp; Extensions → File Providers. В macOS 14 найдите Extensions через поиск настроек.</p></li>
+        <li><h3>Выберите папки</h3><p>Отметьте их в RDisk и назначьте режим. Откройте Finder → Locations → RDisk. Если расширение недоступно, используйте обычную папку для режима «Офлайн», а остальные файлы скачивайте вручную.</p></li>
+      </ol>
+    </section>
+    <section class="wrap section details">
+      <h2>RDisk 0.9.0</h2>
+      <!-- checksum -->
+      <p>Для личного некоммерческого использования. Неизменённым DMG можно бесплатно делиться вместе с условиями и уведомлениями.</p>
+      <div class="links">
+        <a href="licenses/RDisk-0.9.0.txt">Условия использования</a>
+        <a href="licenses/GRDB.swift-7.12.1.txt">Лицензия GRDB.swift</a>
+        <a href="https://github.com/xmm/RDisk-distribution/issues/new">Сообщить об ошибке ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p class="service"><img src="assets/yandex-disk-mark.svg" width="36" height="36" alt="Яндекс Диск">RDisk использует технологию Яндекса — API Яндекс Диска. Яндекс не разрабатывает и не поддерживает RDisk.</p>
+      <p><!-- privacy -->GitHub считает скачивания файлов выпуска. RDisk не отправляет статистику запусков.</p>
+      <p>© 2026 xmmdev.app</p>
+    </div>
+  </footer>
+</body>
+</html>
