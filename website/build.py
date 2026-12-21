@@ -15,8 +15,8 @@ REPO = "xmm/RDisk-distribution"
 VERSION = "0.9.0"
 TAG = f"v{VERSION}"
 DMG = f"RDisk-{VERSION}-arm64.dmg"
-SIZE = 3968545
-SHA = "d71b7a443285220f825f7444923bb2d3cf81cdfce73e1f32eee8c8dd961b8044"
+SIZE = 3969826
+SHA = "e3d53362d059fe9b392847cdb7b581d901866d9f8f0bd0a20b045fe43b600867"
 LICENSES = (f"RDisk-{VERSION}.txt", "GRDB.swift-7.12.1.txt")
 BASE = f"https://github.com/{REPO}/releases"
 
