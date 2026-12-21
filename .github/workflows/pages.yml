@@ -29,6 +29,9 @@ jobs:
           path: _site
 
   deploy:
+    # The github-pages environment accepts deployments from main only.
+    # Release events validate assets. Dispatch Pages on main to publish.
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
