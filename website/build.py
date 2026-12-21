@@ -83,6 +83,22 @@ def render(release, tracker):
         return html
     size, sha = verify_release_assets(release)
     url = f"{BASE}/download/{TAG}/{DMG}"
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "RDisk",
+        "url": "https://rdisk.xmmdev.app/",
+        "description": "Независимый клиент Яндекс Диска для macOS с выборочной синхронизацией и интеграцией с Finder.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 14+ (Apple Silicon)",
+        "softwareVersion": VERSION,
+        "downloadUrl": url,
+        "screenshot": "https://rdisk.xmmdev.app/assets/files.png",
+        "offers": {"@type": "Offer", "price": 0, "priceCurrency": "RUB",
+                   "description": "Бесплатно для личного некоммерческого использования."},
+    }
+    html = html.replace("<!-- software-schema -->",
+                        '<script type="application/ld+json">\n' + json.dumps(schema, ensure_ascii=False, indent=2) + '\n</script>')
     mb = f"{size / 1e6:.2f}".replace(".", ",")
     html = replace_section(html, "download", f"""
           <a class="primary" data-umami-event="download" data-umami-event-version="{VERSION}"
@@ -127,7 +143,8 @@ if __name__ == "__main__":
     html = render(public_release(), os.getenv("UMAMI_WEBSITE_ID", ""))
     output = prepare_output(args.output, args.clean)
     (output / "index.html").write_text(html)
-    shutil.copyfile(ROOT / "style.css", output / "style.css")
+    for name in ("style.css", "robots.txt", "sitemap.xml"):
+        shutil.copyfile(ROOT / name, output / name)
     shutil.copytree(ROOT / "assets", output / "assets")
     for name in LICENSES:
         path = ROOT.parent / "licenses" / name
