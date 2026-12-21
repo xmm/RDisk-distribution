@@ -3,4 +3,13 @@
   <url>
     <loc>https://rdisk.xmmdev.app/</loc>
   </url>
+  <url>
+    <loc>https://rdisk.xmmdev.app/finder/</loc>
+  </url>
+  <url>
+    <loc>https://rdisk.xmmdev.app/apple-silicon/</loc>
+  </url>
+  <url>
+    <loc>https://rdisk.xmmdev.app/faq/</loc>
+  </url>
 </urlset>

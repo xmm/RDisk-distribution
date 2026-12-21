@@ -75,6 +75,17 @@ code { display: block; margin-top: 8px; overflow-wrap: anywhere; font-size: .89r
 footer { background: #f4f8fc; font-size: .91rem; padding: 38px 0 }
 footer p + p { margin-top: 16px }
 .service { gap: 14px }
+.guide-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 30px }
+.guide-links article { padding: 22px; background: #f0f7ff; border-radius: 18px }
+.guide-links article p { margin: 0 }
+.article-page { width: min(840px, 88%); margin-inline: auto; padding: 45px 0 70px }
+.article-page h1 { font-size: clamp(2.4rem, 5vw, 3.6rem) }
+.article-page h2 { font-size: clamp(1.45rem, 3vw, 2.05rem); margin: 40px 0 14px }
+.article-page p + p { margin-top: 14px }
+.article-page figure { margin-block: 30px }
+.article-page figure img { width: 100%; height: auto; display: block; border-radius: 15px }
+.article-page .buttons { margin-top: 36px }
+.article-page .note { margin-block: 24px }
 @media (max-width: 910px) {
   .hero { padding: 30px 0 50px }
   .visual { grid-row: 1 }
@@ -82,6 +93,7 @@ footer p + p { margin-top: 16px }
   .warning { max-width: none }
   .section { padding-block: 50px }
   .features { gap: 25px }
+  .guide-links { gap: 18px }
 }
 @media (max-width: 700px) {
   :root { font-size: 16px }
@@ -106,4 +118,6 @@ footer p + p { margin-top: 16px }
   li { padding-left: 44px }
   li::before { width: 32px; line-height: 32px }
   .service { align-items: flex-start }
+  .guide-links { grid-template-columns: 1fr }
+  .article-page { padding: 20px 0 45px }
 }

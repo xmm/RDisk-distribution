@@ -16,6 +16,7 @@ VERSION = "0.9.0"
 TAG = f"v{VERSION}"
 DMG = f"RDisk-{VERSION}-arm64.dmg"
 LICENSES = (f"RDisk-{VERSION}.txt", "GRDB.swift-7.12.1.txt")
+ARTICLES = ("faq", "finder", "apple-silicon")
 BASE = f"https://github.com/{REPO}/releases"
 
 
@@ -72,13 +73,17 @@ def verify_release_assets(release):
     return size, sha
 
 
-def render(release, tracker):
-    html = (ROOT / "index.html").read_text()
+def render_analytics(html, tracker):
     if tracker:
         script = (f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{UUID(tracker)}" '
                   'data-domains="rdisk.xmmdev.app"></script>')
         html = html.replace("<!-- analytics -->", script).replace(
             "<!-- privacy -->", "Umami Cloud учитывает просмотры страницы и нажатия «Скачать». ")
+    return html
+
+
+def render(release, tracker):
+    html = render_analytics((ROOT / "index.html").read_text(), tracker)
     if release is None:
         return html
     size, sha = verify_release_assets(release)
@@ -140,11 +145,16 @@ if __name__ == "__main__":
                         help="Destination directory (default: _site)")
     parser.add_argument("--clean", action="store_true", help="Remove existing destination contents before building")
     args = parser.parse_args()
-    html = render(public_release(), os.getenv("UMAMI_WEBSITE_ID", ""))
+    tracker = os.getenv("UMAMI_WEBSITE_ID", "")
+    html = render(public_release(), tracker)
     output = prepare_output(args.output, args.clean)
     (output / "index.html").write_text(html)
     for name in ("style.css", "robots.txt", "sitemap.xml"):
         shutil.copyfile(ROOT / name, output / name)
+    for name in ARTICLES:
+        (output / name).mkdir()
+        article = (ROOT / name / "index.html").read_text()
+        (output / name / "index.html").write_text(render_analytics(article, tracker))
     shutil.copytree(ROOT / "assets", output / "assets")
     for name in LICENSES:
         path = ROOT.parent / "licenses" / name

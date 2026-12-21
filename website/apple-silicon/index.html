@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Яндекс Диск на Apple Silicon — ARM64 и прекращение поддержки Rosetta</title>
+  <meta name="description" content="Как проверить архитектуру клиента Яндекс Диска на Mac, когда Apple ограничит Rosetta и как работает нативный ARM64-клиент RDisk.">
+  <link rel="canonical" href="https://rdisk.xmmdev.app/apple-silicon/">
+  <link rel="icon" href="../assets/rdisk.png">
+  <link rel="stylesheet" href="../style.css">
+  <!-- analytics -->
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../"><img src="../assets/rdisk.png" width="46" height="46" alt=""><span><span style="color: #e53935">R</span>Disk</span></a>
+    <nav aria-label="Разделы сайта"><a href="../#guides">Инструкции</a><a href="../faq/">Вопросы</a><a href="../">Скачать</a></nav>
+  </header>
+  <main class="article-page">
+    <h1>Яндекс Диск на Apple Silicon и Rosetta</h1>
+    <p class="lead">Почему важно проверить архитектуру клиента Яндекс Диска и когда macOS прекратит общий запуск приложений для Intel.</p>
+    <p class="status">Проверено 21 декабря 2026 года.</p>
+    <h2>Зачем Mac использует Rosetta?</h2>
+    <p>Mac с чипами Apple использует архитектуру ARM64. Rosetta позволяет запускать многие старые приложения x86_64, переводя инструкции Intel. Такой слой совместимости помогает запускать приложения, которые ещё не получили нативную сборку.</p>
+    <h2>Когда заканчивается поддержка?</h2>
+    <p>По данным Apple, общий режим Rosetta сохранится до macOS 27 включительно. Начиная с macOS 28 его функциональность будет ограничена поддержкой некоторых старых игр. Предупреждения о прекращении поддержки Intel-приложений появляются при их запуске на новых версиях macOS.</p>
+    <p><a href="https://support.apple.com/en-us/102527">Официальное разъяснение Apple</a> описывает сроки и проверку совместимости приложений. Если разработчик выпустит нативную или Universal-сборку, вопрос совместимости необходимо проверить повторно.</p>
+    <h2>Как проверить клиент Яндекс Диска на своём Mac?</h2>
+    <p>В Finder откройте Applications, выделите приложение Яндекс Диск и нажмите ⌘I (Get Info). В поле Kind будет указано Intel, Universal или Apple silicon. Эти сведения показывают, какие архитектуры содержит приложение.</p>
+    <p>При проверке 21 декабря 2026 года установленный Яндекс Диск 3.2.53 (3381) содержал исполняемый файл x86_64. У RDisk 0.9.0 (32) основное приложение и расширение Finder содержали исполняемые файлы ARM64. Данные относятся к этим версиям.</p>
+    <h2>Как работает RDisk на Apple Silicon?</h2>
+    <p>RDisk написан на Swift и использует системный интерфейс macOS, а для доступа к файлам в Finder — File Provider. Это нативная сборка ARM64 без зависимости от Rosetta. Она рассчитана на Mac с чипами Apple и macOS 14 или новее.</p>
+    <p>Можно выбрать отдельные папки Яндекс Диска для синхронизации, хранить нужные документы офлайн или загружать содержимое по запросу при обращении из Finder. Работа в будущих версиях macOS потребует отдельной проверки.</p>
+    <p class="note"><strong>RDisk 0.9.0 — ранняя версия.</strong> Изучите условия, ограничения и инструкцию первого запуска перед установкой. Проверки этой сборки ограничены одним Mac.</p>
+    <div class="buttons"><a class="primary" href="../">Скачать RDisk для Apple Silicon</a><a href="../finder/">Подключить Яндекс Диск к Finder</a></div>
+  </main>
+  <footer><div class="wrap"><p>RDisk использует API Яндекс Диска. Яндекс не разрабатывает и не поддерживает RDisk.</p><p><!-- privacy -->GitHub считает скачивания файлов выпуска. RDisk не отправляет статистику запусков.</p><p><a href="../">RDisk</a> · © 2026 xmmdev.app</p></div></footer>
+</body>
+</html>

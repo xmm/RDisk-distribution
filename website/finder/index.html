@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как подключить Яндекс Диск к Finder на Mac — RDisk</title>
+  <meta name="description" content="Пошаговая инструкция по подключению Яндекс Диска к Finder на Apple Silicon с помощью RDisk и File Provider, выбору офлайн-папок и файлов по запросу.">
+  <link rel="canonical" href="https://rdisk.xmmdev.app/finder/">
+  <link rel="icon" href="../assets/rdisk.png">
+  <link rel="stylesheet" href="../style.css">
+  <!-- analytics -->
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../"><img src="../assets/rdisk.png" width="46" height="46" alt=""><span><span style="color: #e53935">R</span>Disk</span></a>
+    <nav aria-label="Разделы сайта"><a href="../#guides">Инструкции</a><a href="../faq/">Вопросы</a><a href="../">Скачать</a></nav>
+  </header>
+  <main class="article-page">
+    <h1>Как подключить Яндекс Диск к Finder на Mac</h1>
+    <p class="lead">Системное расширение File Provider в RDisk позволяет открывать выбранные папки Яндекс Диска прямо в Finder на Mac с Apple Silicon и macOS 14+.</p>
+    <h2>1. Установите RDisk и войдите в аккаунт</h2>
+    <p>Скачайте DMG с <a href="../">официального сайта RDisk</a>, сверьте SHA-256 и изучите <a href="../#install">порядок первого запуска</a>. В настройках «Аккаунт» отметьте «Использовать File Provider в Finder» до входа через браузер.</p>
+    <h2>2. Включите расширение File Provider</h2>
+    <p>Если macOS запрашивает разрешение, перейдите в System Settings → General → Login Items &amp; Extensions → File Providers и включите расширение RDisk. В macOS 14 найдите Extensions через поиск системных настроек.</p>
+    <h2>3. Выберите папки и режим хранения</h2>
+    <p>Откройте настройки RDisk на вкладке «Папки». Отметьте нужные папки Яндекс Диска. Режим «Офлайн» сохраняет локальные копии, а «По запросу» загружает содержимое при обращении. Для дочерних папок действует режим выбранной родительской ветки.</p>
+    <figure><img src="../assets/folders.png" width="1160" height="1008" loading="lazy" alt="Выбор офлайн-папок и папок по запросу в настройках RDisk"><figcaption>Настройка выбранных папок Яндекс Диска.</figcaption></figure>
+    <h2>4. Откройте RDisk в Finder</h2>
+    <p>В боковой панели Finder в разделе Locations выберите RDisk. Откройте нужную папку, как обычно. Для работы без интернета дождитесь сообщения «Офлайн-копии проверены» в RDisk. Для освобождения локального места у файла по запросу используйте Remove Download.</p>
+    <figure><img src="../assets/finder.png" width="1842" height="1144" loading="lazy" alt="Подключённые папки Яндекс Диска в Finder в разделе Locations"><figcaption>Подключённые папки в Finder.</figcaption></figure>
+    <p class="note"><strong>Удаления синхронизируются.</strong> Если удалить файл из выбранной папки, он попадёт в Корзину Яндекс Диска. Для важной информации храните отдельную резервную копию.</p>
+    <h2>Если RDisk не появляется в Finder</h2>
+    <p>Проверьте, включено ли расширение File Provider в системных настройках и установлен ли флажок в настройках RDisk. Если расширение недоступно, RDisk позволяет синхронизировать офлайн-ветки через обычную локальную папку и скачивать другие файлы вручную. При повторении проблемы <a href="https://github.com/xmm/RDisk-distribution/issues/new">сообщите об ошибке</a> с версиями macOS и RDisk.</p>
+    <div class="buttons"><a class="primary" href="../">Скачать RDisk</a><a href="../faq/">Частые вопросы</a></div>
+  </main>
+  <footer><div class="wrap"><p>RDisk использует API Яндекс Диска. Яндекс не разрабатывает и не поддерживает RDisk.</p><p><!-- privacy -->GitHub считает скачивания файлов выпуска. RDisk не отправляет статистику запусков.</p><p><a href="../">RDisk</a> · © 2026 xmmdev.app</p></div></footer>
+</body>
+</html>
