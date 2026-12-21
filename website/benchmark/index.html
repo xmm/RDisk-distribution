@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RDisk и Яндекс Диск на Apple Silicon — сравнение памяти и CPU</title>
+  <meta name="description" content="Наблюдение за потреблением физической памяти и процессорного времени RDisk и Яндекс Диска в фоновой работе на Apple M4. Методика, версии и результаты.">
+  <link rel="canonical" href="https://rdisk.xmmdev.app/benchmark/">
+  <link rel="icon" href="../assets/rdisk.png">
+  <link rel="stylesheet" href="../style.css">
+  <!-- analytics -->
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../"><img src="../assets/rdisk.png" width="46" height="46" alt=""><span><span style="color: #e53935">R</span>Disk</span></a>
+    <nav aria-label="Разделы сайта"><a href="../#guides">Инструкции</a><a href="../faq/">Вопросы</a><a href="../">Скачать</a></nav>
+  </header>
+  <main class="article-page">
+    <h1>Память и CPU RDisk и Яндекс Диска на Apple Silicon</h1>
+    <p class="lead">Сравнили потребление ресурсов уже запущенных клиентов на одном Mac с Apple M4 в двух наблюдениях за 30 и 15 минут. Учитывали основное приложение и вспомогательный процесс каждого клиента.</p>
+    <p class="status">21 декабря 2026 года · macOS 26.7.3 · 24 ГиБ ОЗУ</p>
+    <h2>Результаты наблюдения</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Показатель</th><th scope="col">RDisk</th><th scope="col">Яндекс Диск</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Версия</th><td>0.9.0 (32)</td><td>3.2.53 (3381)</td></tr>
+          <tr><th scope="row">Архитектура</th><td>ARM64</td><td>x86_64</td></tr>
+          <tr><th scope="row">Физическая память, средняя</th><td>67,5 МиБ</td><td>324 МиБ</td></tr>
+          <tr><th scope="row">Процессорное время за 1820 с</th><td>2,86 с</td><td>7,35 с</td></tr>
+          <tr><th scope="row">CPU, средняя доля одного ядра</th><td>0,157%</td><td>0,404%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>В первом наблюдении сумма физической памяти процессов RDisk была примерно на 79% меньше. Оба клиента использовали менее одного процента одного логического ядра в среднем.</p>
+    <h2>Повторный замер за 15 минут</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Показатель</th><th scope="col">RDisk</th><th scope="col">Яндекс Диск</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Физическая память, средняя</th><td>68,5 МиБ</td><td>319,4 МиБ</td></tr>
+          <tr><th scope="row">Медиана физической памяти</th><td>68,5 МиБ</td><td>324 МиБ</td></tr>
+          <tr><th scope="row">Процессорное время за 910 с</th><td>0,35 с</td><td>10,35 с</td></tr>
+          <tr><th scope="row">CPU, средняя доля одного ядра</th><td>0,039%</td><td>1,137%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Получено 91 показание с тем же интервалом. Средняя сумма физической памяти RDisk оказалась в 4,66 раза меньше. В двух наблюдениях разница составила 4,66–4,80 раза. Показатели CPU менялись и зависят от фоновой активности.</p>
+    <h2>Методика</h2>
+    <p>Оба приложения были запущены заранее и оставались подключёнными к своим аккаунтам. В течение 30 минут 20 секунд получено 181 показание с интервалом около 10 секунд. Компьютер использовался в обычном режиме, целевые файловые операции с Диском во время наблюдения не выполнялись.</p>
+    <p>В Terminal командой <code>ps -axo pid,comm</code> можно определить PID приложения и помощника. Для замера подставьте соответствующие PID в команду:</p>
+    <code>top -l 181 -s 10 -stats pid,command,cpu,time,mem -pid PID_RDISK -pid PID_PROVIDER -pid PID_YANDEX -pid PID_SCREENSHOTS</code>
+    <p>Колонка MEM — физическая память процесса (physical memory footprint). Суммировались RDisk и RDiskProvider, а также Yandex.Disk.2 и Screenshots. Для расчёта средней загрузки CPU разность накопленного процессорного времени каждого клиента делилась на длительность измерения.</p>
+    <h2>Границы измерения</h2>
+    <p>У приложений были разные аккаунты, состав данных и настройки. Это наблюдение за фоновой работой на конкретном Mac. Оно не измеряет время запуска, скорость синхронизации одинаковых файлов, расход батареи или ресурсы общих системных служб macOS. При другой нагрузке показатели могут измениться.</p>
+    <p>RDisk содержит нативные ARM64-бинарники приложения и расширения Finder. В проверенной версии официального Яндекс Диска основной бинарник содержал x86_64. <a href="../apple-silicon/">Подробнее о Rosetta и совместимости современных Mac.</a></p>
+    <p class="note"><strong>RDisk 0.9.0 — ранняя версия.</strong> У сборки нет подписи Developer ID и нотариального заверения Apple. Перед установкой проверьте условия и ограничения, храните отдельные резервные копии.</p>
+    <div class="buttons"><a class="primary" href="../">Попробовать RDisk</a><a href="https://github.com/xmm/RDisk-distribution/issues/new">Поделиться результатами или сообщить об ошибке</a></div>
+  </main>
+  <footer><div class="wrap"><p>RDisk использует API Яндекс Диска. Яндекс не разрабатывает и не поддерживает RDisk.</p><p><!-- privacy -->GitHub считает скачивания файлов выпуска. RDisk не отправляет статистику запусков.</p><p><a href="../">RDisk</a> · © 2026 xmmdev.app</p></div></footer>
+</body>
+</html>

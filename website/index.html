@@ -96,7 +96,7 @@
         <a href="https://support.apple.com/ru-ru/102445">Рекомендации Apple ↗</a>
       </div>
       <ol>
-        <li><h3>Установите RDisk</h3><p>Откройте DMG, перетащите RDisk в «Программы» (Applications) и запустите оттуда. Закройте предупреждение Gatekeeper.</p></li>
+        <li><h3>Установите RDisk</h3><p>Откройте DMG и перетащите RDisk в «Программы» (Applications). Или установите через <a href="https://github.com/xmm/homebrew-rdisk">Homebrew</a>: <code>brew install --cask xmm/rdisk/rdisk</code> Homebrew скачает оригинальный DMG и проверит SHA-256. Запустите RDisk и закройте предупреждение Gatekeeper.</p></li>
         <li><h3>Разрешите запуск</h3><p>В System Settings → Privacy &amp; Security найдите сообщение о RDisk. Нажмите Open Anyway («Открыть всё равно»), затем Open. Если macOS сообщает о вредоносном ПО или повреждении файла, остановитесь.</p></li>
         <li><h3>Подключите Диск и Finder</h3><p>В настройках RDisk на вкладке «Аккаунт» отметьте «Использовать File Provider в Finder» до входа. Войдите через браузер. Если macOS запросит разрешение, включите RDisk в System Settings → General → Login Items &amp; Extensions → File Providers. В macOS 14 найдите Extensions через поиск настроек.</p></li>
         <li><h3>Выберите папки</h3><p>Отметьте их в RDisk и назначьте режим. Откройте Finder → Locations → RDisk. Если расширение недоступно, используйте обычную папку для режима «Офлайн», а остальные файлы скачивайте вручную.</p></li>
@@ -105,7 +105,7 @@
     <section class="wrap section details">
       <h2>RDisk 0.9.0</h2>
       <!-- checksum -->
-      <p>Для личного некоммерческого использования. Неизменённым DMG можно бесплатно делиться вместе с условиями и уведомлениями.</p>
+      <p>Бесплатно для личного некоммерческого использования. Работа через File Provider проверена на тестовом аккаунте без платной подписки Яндекс 360. <a href="faq/">Подробнее о проверке и условиях.</a> Неизменённым DMG можно бесплатно делиться вместе с условиями и уведомлениями.</p>
       <div class="links">
         <a href="licenses/RDisk-0.9.0.txt">Условия использования</a>
         <a href="licenses/GRDB.swift-7.12.1.txt">Лицензия GRDB.swift</a>
@@ -118,6 +118,7 @@
         <article><h3><a href="finder/">Как подключить Яндекс Диск к Finder</a></h3><p>Настройка File Provider, выбор папок и работа с файлами без сети.</p></article>
         <article><h3><a href="apple-silicon/">Яндекс Диск на Apple Silicon</a></h3><p>Как определить архитектуру приложения и что изменится после прекращения поддержки Rosetta.</p></article>
         <article><h3><a href="faq/">Частые вопросы о RDisk</a></h3><p>Совместимость, установка, синхронизация, безопасность и обратная связь.</p></article>
+        <article><h3><a href="benchmark/">Память и CPU двух клиентов Яндекс Диска</a></h3><p>Результаты наблюдения за RDisk и настольным клиентом Яндекса на Apple M4.</p></article>
       </div>
     </section>
   </main>

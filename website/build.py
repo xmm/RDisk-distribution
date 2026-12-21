@@ -16,7 +16,7 @@ VERSION = "0.9.0"
 TAG = f"v{VERSION}"
 DMG = f"RDisk-{VERSION}-arm64.dmg"
 LICENSES = (f"RDisk-{VERSION}.txt", "GRDB.swift-7.12.1.txt")
-ARTICLES = ("faq", "finder", "apple-silicon")
+ARTICLES = ("faq", "finder", "apple-silicon", "benchmark")
 BASE = f"https://github.com/{REPO}/releases"
 
 

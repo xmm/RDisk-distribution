@@ -86,6 +86,11 @@ footer p + p { margin-top: 16px }
 .article-page figure img { width: 100%; height: auto; display: block; border-radius: 15px }
 .article-page .buttons { margin-top: 36px }
 .article-page .note { margin-block: 24px }
+.article-page .table-scroll { overflow-x: auto; margin-block: 22px }
+.article-page table { border-collapse: collapse; width: 100%; font-size: .96rem; text-align: left }
+.article-page th, .article-page td { padding: 14px; border-bottom: 1px solid var(--line); vertical-align: top }
+.article-page thead th { background: #e6f3ff }
+.article-page tbody th { font-weight: 600 }
 @media (max-width: 910px) {
   .hero { padding: 30px 0 50px }
   .visual { grid-row: 1 }

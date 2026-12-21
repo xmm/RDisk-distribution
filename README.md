@@ -6,6 +6,14 @@
 
 [Сайт RDisk · Установка и ограничения](https://rdisk.xmmdev.app/) · [Выпуски](https://github.com/xmm/RDisk-distribution/releases) · [Что изменилось](CHANGELOG.md)
 
+## Установка через Homebrew
+
+```sh
+brew install --cask xmm/rdisk/rdisk
+```
+
+[Собственный tap RDisk](https://github.com/xmm/homebrew-rdisk) скачивает опубликованный DMG и проверяет SHA-256. При первом запуске следуйте [инструкции сайта](https://rdisk.xmmdev.app/#install).
+
 ## Нативный RDisk
 
 RDisk разработан на Swift специально для Apple Silicon (ARM64).
