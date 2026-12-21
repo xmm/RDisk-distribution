@@ -19,8 +19,10 @@ RDisk разработан на Swift специально для Apple Silicon 
 
 - [Условия RDisk 0.9.0](licenses/RDisk-0.9.0.txt)
 - [Лицензия GRDB.swift 7.12.1](licenses/GRDB.swift-7.12.1.txt)
-- [Сообщить об ошибке](https://github.com/xmm/RDisk-distribution/issues/new). Укажите версии macOS и RDisk и шаги для воспроизведения. Не публикуйте токены, личные данные, имена файлов и полные журналы.
+- [Сообщить об ошибке](https://github.com/xmm/RDisk-distribution/issues/new).
 
-<img src="website/assets/yandex-disk-mark.svg" width="36" alt="Яндекс Диск"> RDisk использует технологию Яндекса — API Яндекс Диска. Это независимый проект, который Яндекс не разрабатывает и не поддерживает.
+При сообщении об ошибке, укажите версии macOS и RDisk и шаги для воспроизведения. Не публикуйте токены, личные данные, имена файлов и полные журналы.
+
+<img src="website/assets/yandex-disk-mark.svg" width="36" alt="Яндекс Диск"> RDisk использует технологию Яндекса — API Яндекс Диска. Яндекс не разрабатывает и не поддерживает RDisk.
 
 © 2026 xmmdev.app
